@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamada's Transformation Hub - Complete Sliders</title>
+    <style>
+        :root {
+            --primary: #2b6cb0;
+            --primary-dark: #1a365d;
+            --accent: #319795;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        header h1 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .badge {
+            font-size: 0.8rem;
+            background: #ebf8ff;
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #bee3f8;
+        }
+        ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        .meal-item-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        .meal-item-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .slider-container input[type="range"] {
+            flex: 1;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+        .slider-value {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 85px;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+        .rules-box {
+            background: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .action-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .action-btn:hover {
+            background: #234e52;
+        }
+        .reset-btn {
+            background: #e53e3e;
+        }
+        .reset-btn:hover {
+            background: #9b2c2c;
+        }
+        .status-msg {
+            font-size: 0.85rem;
+            color: #38a169;
+            margin-left: 10px;
+            display: inline-block;
+            align-self: center;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-tabs { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Hamada's Transformation Hub</h1>
+        <p>Current: 91 kg | Target: 80 kg (Carb Cycling Structure)</p>
+    </header>
+
+    <!-- Main Navigation -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('nutrition')">Carb Cycling Nutrition</button>
+        <button class="tab-btn" onclick="switchTab('training')">Training Split</button>
+        <button class="tab-btn" onclick="switchTab('supplements')">Supplements & Rules</button>
+        <button class="tab-btn" onclick="switchTab('notes')">Progress & Notes</button>
+    </div>
+
+    <!-- Nutrition Tab -->
+    <div id="nutrition" class="tab-content active">
+        <h2>Carb Cycling Nutrition Program</h2>
+        <p>Both Low-Carb Days and High-Carb Days now feature fully adjustable item sliders.</p>
+        
+        <div class="rules-box">
+            <strong>Program Guidelines:</strong>
+            <ul>
+                <li><strong>Low-Carb Days (6 days/week):</strong> Follows your trainer's updated layout (Meals 1–3 + Post-Workout shake).</li>
+                <li><strong>High-Carb & Cheat Day (1 day/week):</strong> Scheduled on a training day with a controlled cheat meal (1,000–1,200 kcal limit).</li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <!-- Low-Carb Days -->
+            <div class="card">
+                <h3>Low-Carb Days <span class="badge">6 Days / Week</span></h3>
+                
+                <div class="meal-item-box">
+                    <h4>Meal 1</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Whole Eggs</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m1_eggs" min="1" max="4" step="1" value="2" oninput="updateSlider('lc_m1_eggs', ' Eggs')">
+                        <span id="val_lc_m1_eggs" class="slider-value">2 Eggs</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Protein Powder</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m1_prot" min="0.5" max="2" step="0.5" value="1" oninput="updateSlider('lc_m1_prot', ' scoop')">
+                        <span id="val_lc_m1_prot" class="slider-value">1 scoop</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Almond Milk</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m1_milk" min="100" max="500" step="50" value="250" oninput="updateSlider('lc_m1_milk', ' ml')">
+                        <span id="val_lc_m1_milk" class="slider-value">250 ml</span>
+                    </div>
+                </div>
+
+                <div class="meal-item-box">
+                    <h4>Meal 2</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Greek Yogurt</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m2_yogurt" min="100" max="300" step="25" value="200" oninput="updateSlider('lc_m2_yogurt', 'g')">
+                        <span id="val_lc_m2_yogurt" class="slider-value">200g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Almond Butter</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m2_butter" min="5" max="30" step="5" value="15" oninput="updateSlider('lc_m2_butter', 'g')">
+                        <span id="val_lc_m2_butter" class="slider-value">15g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Honey</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m2_honey" min="0" max="25" step="5" value="10" oninput="updateSlider('lc_m2_honey', 'g')">
+                        <span id="val_lc_m2_honey" class="slider-value">10g</span>
+                    </div>
+                </div>
+
+                <div class="meal-item-box">
+                    <h4>Meal 3</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Lean Meat</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m3_meat" min="80" max="250" step="25" value="125" oninput="updateSlider('lc_m3_meat', 'g')">
+                        <span id="val_lc_m3_meat" class="slider-value">125g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Rice</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_m3_rice" min="50" max="200" step="25" value="100" oninput="updateSlider('lc_m3_rice', 'g')">
+                        <span id="val_lc_m3_rice" class="slider-value">100g</span>
+                    </div>
+                    <p style="margin:6px 0 0 0; font-size:0.85rem; color:var(--text-light);">+ Veggies of choice included</p>
+                </div>
+
+                <div class="meal-item-box">
+                    <h4>Post Workout</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Protein Powder</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_pw_prot" min="0.5" max="2" step="0.5" value="1" oninput="updateSlider('lc_pw_prot', ' scoop')">
+                        <span id="val_lc_pw_prot" class="slider-value">1 scoop</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Fruit</div>
+                    <div class="slider-container">
+                        <input type="range" id="lc_pw_fruit" min="1" max="3" step="1" value="1" oninput="updateSlider('lc_pw_fruit', ' piece')">
+                        <span id="val_lc_pw_fruit" class="slider-value">1 piece</span>
+                    </div>
+                    <p style="margin:6px 0 0 0; font-size:0.85rem; color:var(--text-light);">+ 5g Creatine monohydrate</p>
+                </div>
+            </div>
+            
+            <!-- High-Carb & Cheat Day -->
+            <div class="card">
+                <h3>High-Carb & Cheat Day <span class="badge">1 Day / Week</span></h3>
+                
+                <div class="meal-item-box">
+                    <h4>Meal 1: High-Carb Breakfast</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Whole Eggs</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m1_eggs" min="1" max="4" step="1" value="2" oninput="updateSlider('hc_m1_eggs', ' Eggs')">
+                        <span id="val_hc_m1_eggs" class="slider-value">2 Eggs</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Egg Whites</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m1_whites" min="50" max="250" step="25" value="150" oninput="updateSlider('hc_m1_whites', 'g')">
+                        <span id="val_hc_m1_whites" class="slider-value">150g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Dry Oats / Toast</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m1_oats" min="30" max="100" step="10" value="50" oninput="updateSlider('hc_m1_oats', 'g')">
+                        <span id="val_hc_m1_oats" class="slider-value">50g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Berries</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m1_berries" min="30" max="150" step="10" value="80" oninput="updateSlider('hc_m1_berries', 'g')">
+                        <span id="val_hc_m1_berries" class="slider-value">80g</span>
+                    </div>
+                </div>
+
+                <div class="meal-item-box">
+                    <h4>Meal 2: Pre-Workout Bowl</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">0% Greek Yogurt</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m2_yogurt" min="100" max="300" step="25" value="200" oninput="updateSlider('hc_m2_yogurt', 'g')">
+                        <span id="val_hc_m2_yogurt" class="slider-value">200g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Unsalted Nuts</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m2_nuts" min="10" max="50" step="5" value="25" oninput="updateSlider('hc_m2_nuts', 'g')">
+                        <span id="val_hc_m2_nuts" class="slider-value">25g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Organic Honey</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m2_honey" min="5" max="25" step="5" value="15" oninput="updateSlider('hc_m2_honey', 'g')">
+                        <span id="val_hc_m2_honey" class="slider-value">15g</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Fruit</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m2_fruit" min="1" max="3" step="1" value="1" oninput="updateSlider('hc_m2_fruit', ' piece')">
+                        <span id="val_hc_m2_fruit" class="slider-value">1 piece</span>
+                    </div>
+                </div>
+
+                <div class="meal-item-box">
+                    <h4>Meal 3: Cheat Meal Target</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Max Calories (Steak/Burger + Dessert)</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m3_cal" min="800" max="1500" step="50" value="1100" oninput="updateSlider('hc_m3_cal', ' kcal')">
+                        <span id="val_hc_m3_cal" class="slider-value">1100 kcal</span>
+                    </div>
+                </div>
+
+                <div class="meal-item-box">
+                    <h4>Meal 4: Optional Shake</h4>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin-bottom:4px;">Protein Powder</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m4_prot" min="0.5" max="2" step="0.5" value="1" oninput="updateSlider('hc_m4_prot', ' scoop')">
+                        <span id="val_hc_m4_prot" class="slider-value">1 scoop</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">Almond Milk</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m4_milk" min="100" max="500" step="50" value="500" oninput="updateSlider('hc_m4_milk', ' ml')">
+                        <span id="val_hc_m4_milk" class="slider-value">500 ml</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-light); margin:8px 0 4px 0;">70% Dark Chocolate</div>
+                    <div class="slider-container">
+                        <input type="range" id="hc_m4_choc" min="0" max="3" step="1" value="1" oninput="updateSlider('hc_m4_choc', ' square')">
+                        <span id="val_hc_m4_choc" class="slider-value">1 square</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="action-btn" onclick="saveNutritionConfig()">Save Quantities</button>
+            <button class="action-btn reset-btn" onclick="resetNutritionConfig()">Reset Defaults</button>
+            <span id="nutSaveStatus" class="status-msg"></span>
+        </div>
+    </div>
+
+    <!-- Training Tab -->
+    <div id="training" class="tab-content">
+        <h2>4-Day Weight Training Split</h2>
+        <div class="card">
+            <h3>Day 1: Push & Core</h3>
+            <ul>
+                <li>Incline dumbbells press (4 sets)</li>
+                <li>Bodyweight dips (3 sets to failure)</li>
+                <li>Lateral dumbbell raises superset with front hammer grip raises (3 sets)</li>
+                <li>Triceps giant set (Overhead extensions / pushdowns / close grip pushups)</li>
+                <li>Core: Kneeled cable crunches, laying leg raises, Russian ball twists</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Day 2: Pull & Core</h3>
+            <ul>
+                <li>Cable pullovers (3 sets) & Bent overhand barbell rows (4 sets)</li>
+                <li>Bent over dumbbell rows (2 sets) & Seated cable rows (2 sets)</li>
+                <li>Lat pulldowns superset with upright cable/barbell rows (2 sets)</li>
+                <li>Incline bench dumbbell curls superset with alternating hammer curls (3 sets)</li>
+                <li>Core: Ab roller, planks, mountain climbers</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Day 3: Legs</h3>
+            <ul>
+                <li>Dumbbell goblet squats (4 sets)</li>
+                <li>Romanian deadlifts (3 sets)</li>
+                <li>Reverse lunges (3 sets, 15 reps/side) & Step ups (2 sets)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Day 4: Functional Full Body</h3>
+            <ul>
+                <li>Pull-ups (Total 30 reps)</li>
+                <li>Alternating kettlebell swings superset with squat & overhead kettlebell press (3 rounds)</li>
+                <li>Burpee & pushup superset (3 sets) & Medicine ball slams superset with oblique twists</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Supplements & Rules Tab -->
+    <div id="supplements" class="tab-content">
+        <h2>Supplements, Water & Rules</h2>
+        <div class="card">
+            <h3>Daily Protocol Targets</h3>
+            <p><strong>Water Intake:</strong> Minimum 3 litres of water a day.</p>
+            <p><strong>Creatine:</strong> 5 grams post-workout in your post-workout shake.</p>
+            <p><strong>Cardio Sessions:</strong> 3 sessions per week (20-minute interval sessions: 30 seconds on / 1 minute off).</p>
+        </div>
+    </div>
+
+    <!-- Notes Tab -->
+    <div id="notes" class="tab-content">
+        <h2>Progress & Notes</h2>
+        <div class="card">
+            <p>Track your weekly weight, energy levels, and notes below. Saved locally in your browser.</p>
+            <textarea id="userNotes" placeholder="Type notes here..."></textarea>
+            <button class="action-btn" onclick="saveNotes()" style="margin-top: 10px;">Save Notes</button>
+            <span id="saveStatus" class="status-msg"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const sliderIds = [
+        // Low-Carb Sliders
+        'lc_m1_eggs', 'lc_m1_prot', 'lc_m1_milk',
+        'lc_m2_yogurt', 'lc_m2_butter', 'lc_m2_honey',
+        'lc_m3_meat', 'lc_m3_rice',
+        'lc_pw_prot', 'lc_pw_fruit',
+        // High-Carb Sliders
+        'hc_m1_eggs', 'hc_m1_whites', 'hc_m1_oats', 'hc_m1_berries',
+        'hc_m2_yogurt', 'hc_m2_nuts', 'hc_m2_honey', 'hc_m2_fruit',
+        'hc_m3_cal',
+        'hc_m4_prot', 'hc_m4_milk', 'hc_m4_choc'
+    ];
+
+    const unitMap = {
+        'lc_m1_eggs': ' Eggs', 'lc_m1_prot': ' scoop', 'lc_m1_milk': ' ml',
+        'lc_m2_yogurt': 'g', 'lc_m2_butter': 'g', 'lc_m2_honey': 'g',
+        'lc_m3_meat': 'g', 'lc_m3_rice': 'g',
+        'lc_pw_prot': ' scoop', 'lc_pw_fruit': ' piece',
+        'hc_m1_eggs': ' Eggs', 'hc_m1_whites': 'g', 'hc_m1_oats': 'g', 'hc_m1_berries': 'g',
+        'hc_m2_yogurt': 'g', 'hc_m2_nuts': 'g', 'hc_m2_honey': 'g', 'hc_m2_fruit': ' piece',
+        'hc_m3_cal': ' kcal',
+        'hc_m4_prot': ' scoop', 'hc_m4_milk': ' ml', 'hc_m4_choc': ' square'
+    };
+
+    function updateSlider(id, unit) {
+        const val = parseFloat(document.getElementById(id).value);
+        const display = document.getElementById('val_' + id);
+        if (display) {
+            let suffix = unit;
+            if (unit.includes('piece') && val > 1) suffix = ' pieces';
+            if (unit.includes('scoop') && val > 1) suffix = ' scoops';
+            if (unit.includes('square') && val > 1) suffix = ' squares';
+            display.textContent = val + suffix;
+        }
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    window.onload = function() {
+        const savedNotes = localStorage.getItem('hamada_transformation_notes');
+        if (savedNotes) document.getElementById('userNotes').value = savedNotes;
+
+        sliderIds.forEach(id => {
+            const savedVal = localStorage.getItem('hamada_slider_' + id);
+            if (savedVal !== null) {
+                const slider = document.getElementById(id);
+                if (slider) slider.value = savedVal;
+            }
+            updateSlider(id, unitMap[id]);
+        });
+    };
+
+    function saveNotes() {
+        localStorage.setItem('hamada_transformation_notes', document.getElementById('userNotes').value);
+        const status = document.getElementById('saveStatus');
+        status.textContent = 'Saved!';
+        setTimeout(() => status.textContent = '', 2000);
+    }
+
+    function saveNutritionConfig() {
+        sliderIds.forEach(id => {
+            const slider = document.getElementById(id);
+            if (slider) localStorage.setItem('hamada_slider_' + id, slider.value);
+        });
+        const status = document.getElementById('nutSaveStatus');
+        status.textContent = 'Saved!';
+        setTimeout(() => status.textContent = '', 2000);
+    }
+
+    function resetNutritionConfig() {
+        sliderIds.forEach(id => localStorage.removeItem('hamada_slider_' + id));
+        location.reload();
+    }
+</script>
+</body>
+</html>
