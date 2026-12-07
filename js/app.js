@@ -300,7 +300,7 @@
           '<label class="field">Morning weight (kg)<input id="log-weight" type="number" inputmode="decimal" min="40" max="250" step="0.1" placeholder="91.0" value="' + (day.weightKg == null ? "" : esc(day.weightKg)) + '"></label>' +
         "</div>" +
         '<div class="day-strip">' + chips + "</div>" +
-        '<p class="muted">This week: ' + counts.lower + " lower · " + counts.lifting + " lifting · " + counts.high + " high. The shape to aim for is 3 lower, 3 lifting, and 1 high.</p>" +
+        '<p class="muted">This week: ' + counts.lower + " lower · " + counts.lifting + " lifting · " + counts.high + " high. The shape to aim for is 3 lower, 3 lifting, and 1 high. Do the interval sessions on the lower days.</p>" +
       "</div>" +
       '<div class="card">' +
         "<h3>Day type</h3>" +
@@ -314,7 +314,7 @@
               '<select id="add-food">' + addFoodOptions() + "</select>" +
               '<button type="button" class="action-btn" id="add-food-btn">Add food</button>' +
             "</div>" +
-            '<p class="muted">Set a food to 0 if you skipped it. Water target is 3 litres across the day.</p>' +
+            '<p class="muted">Set a food to 0 if you skipped it. Vegetables are broccoli, peppers, or tomatoes. Salt the plates with iodized salt. Use fortified unsweetened almond milk. Water target is 3 litres across the day.</p>' +
           "</div>"
         : "") +
       supplementCard(day) +
@@ -354,7 +354,7 @@
 
   function targetTable() {
     var active = activeTargets(Plan.todayIso());
-    var caption = active.weekStart
+    var caption = active.weekStart && active.status !== "baseline"
       ? "Targets in force from " + active.weekStart + " (" + active.status + ")."
       : "Starting targets from the working plan. No weekly change has been accepted yet.";
     var rows = Plan.DAY_KEYS.map(function (key) {
@@ -363,11 +363,14 @@
     }).join("");
     var restore = "";
     if (active.previousDays) {
-      restore = '<button type="button" class="action-btn" id="restore-targets">Put back the previous targets</button>';
+      restore = '<button type="button" class="action-btn keep-btn" id="restore-targets">Put back the previous targets</button>';
     }
     return '<div class="card"><h3>This week\'s targets</h3><p class="muted">' + esc(caption) + "</p>" +
       "<table><thead><tr><th>Day</th><th>kcal</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr></thead><tbody>" +
-      rows + "</tbody></table>" + restore + "</div>";
+      rows + "</tbody></table>" +
+      '<div class="btn-group">' + restore +
+        '<button type="button" class="action-btn keep-btn" id="reset-defaults">Reset to the fitted plan</button>' +
+      "</div></div>";
   }
 
   function renderPlan() {
@@ -649,6 +652,34 @@
     setStatus("Previous targets restored");
   }
 
+  function resetToDefaults() {
+    var ok = window.confirm("Reset this week's targets to the fitted plan: 1,990, 2,200, and 2,350 kcal? The open day's plate goes back to that menu. Weigh-ins stay.");
+    if (!ok) return;
+    var today = Plan.todayIso();
+    var week = Plan.mondayOf(today);
+    var active = activeTargets(today);
+    state.targetsByWeek[week] = {
+      weekStart: week,
+      status: "baseline",
+      days: Plan.cloneDays(Plan.START),
+      previousDays: active.status === "baseline" ? null : Plan.cloneDays(active.days),
+      updatedAt: new Date().toISOString()
+    };
+    var day = dayRecord(selectedDate);
+    if (day.dayType && Plan.MENUS[day.dayType]) {
+      var kept = (day.foods || []).filter(function (line) {
+        return line.food === "vitaminD" || line.food === "omega3";
+      });
+      day.foods = Plan.menuCopy(day.dayType).concat(kept);
+      writeDay(day);
+    }
+    saveLocal();
+    scheduleSync();
+    renderPlan();
+    renderToday();
+    setStatus("Fitted plan restored");
+  }
+
   function exportLog() {
     var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     var link = document.createElement("a");
@@ -858,6 +889,7 @@
 
   document.getElementById("plan").addEventListener("click", function (event) {
     if (event.target.id === "restore-targets") restoreTargets();
+    if (event.target.id === "reset-defaults") resetToDefaults();
   });
 
   document.getElementById("week").addEventListener("click", function (event) {
@@ -915,10 +947,10 @@
     }).join("");
     host.innerHTML = blocks +
       '<div class="card"><h3>Intervals, water, creatine</h3>' +
-        "<p><strong>Intervals:</strong> 3 sessions a week, 20 minutes, 30 seconds on and 1 minute off. Log them on Today. They are not tied to a fixed weekday.</p>" +
+        "<p><strong>Intervals:</strong> 3 sessions a week, on the lower days, 20 minutes, 30 seconds on and 1 minute off. Log them on Today. Leave them off the lifting days.</p>" +
         "<p><strong>Water:</strong> at least 3 litres a day.</p>" +
         "<p><strong>With Meal 1, every day:</strong> 5 g creatine, 1,000–2,000 IU vitamin D, and about 1 g EPA+DHA from omega-3. Creatine can go in the almond milk or in water. Vitamin D and omega-3 need the fat in that meal. One dose each. Do not take a second 5 g of creatine after training. Vitamin C is already in the vegetables, the berries, and the banana.</p>" +
-        "<p><strong>Keeping muscle:</strong> when you finish the written sets, add a small amount of weight next time. Leave about one repetition in reserve on the presses, rows, and squats. Rest about 2 minutes on those. The four-day split stays as written. Extra workouts will not make the two-month result safer.</p>" +
+        "<p><strong>Keeping muscle:</strong> when you finish the written sets, add a small amount of weight next time. Leave about one repetition in reserve on the presses, rows, squats, and dips. Rest about 2 minutes on those. The four-day split stays as written. Extra workouts will not make the two-month result safer.</p>" +
       "</div>";
   }
 })();
