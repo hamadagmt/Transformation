@@ -929,7 +929,7 @@
 
   function figure(move) {
     return '<img class="pose" src="img/training/' + encodeURIComponent(move.fig) + '.jpg" alt="' +
-      esc(move.name) + ' start and finish" loading="lazy" width="520" height="390">';
+      esc(move.name) + ' start and finish" loading="lazy" width="400" height="300">';
   }
 
   function renderTraining() {
