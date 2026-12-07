@@ -146,6 +146,7 @@
     var groups = [];
     var index = {};
     (day.foods || []).forEach(function (line, i) {
+      if (line.food === "vitaminD" || line.food === "omega3") return;
       if (index[line.meal] == null) {
         index[line.meal] = groups.length;
         groups.push({ meal: line.meal, lines: [] });
@@ -221,8 +222,56 @@
     line.textContent = text;
   }
 
+  var SUPPLEMENTS = [
+    { id: "log-creatine", food: "creatine", amount: 5, label: "Creatine monohydrate, 5 g, with Meal 1" },
+    { id: "log-vitaminD", food: "vitaminD", amount: 1, label: "Vitamin D, 1,000–2,000 IU, with Meal 1" },
+    { id: "log-omega3", food: "omega3", amount: 1, label: "Omega-3, about 1 g EPA+DHA, with Meal 1" }
+  ];
+
+  function supplementOn(foods, item) {
+    return (foods || []).some(function (line) {
+      return line.food === item.food && Number(line.amount) >= item.amount;
+    });
+  }
+
+  function setSupplement(foods, item, on) {
+    var next = (foods || []).map(function (line) {
+      return { meal: line.meal, food: line.food, amount: line.amount };
+    });
+    var found = false;
+    next.forEach(function (line) {
+      if (line.food !== item.food) return;
+      line.amount = on ? item.amount : 0;
+      line.meal = "With Meal 1";
+      found = true;
+    });
+    if (!found && on) next.push({ meal: "With Meal 1", food: item.food, amount: item.amount });
+    return next;
+  }
+
+  function applySupplements(foods) {
+    var next = foods || [];
+    SUPPLEMENTS.forEach(function (item) {
+      var box = document.getElementById(item.id);
+      if (box) next = setSupplement(next, item, box.checked);
+    });
+    return next;
+  }
+
+  function supplementCard(day) {
+    var boxes = SUPPLEMENTS.map(function (item) {
+      var on = supplementOn(day.foods, item);
+      return '<label class="check"><input id="' + item.id + '" type="checkbox"' + (on ? " checked" : "") + "> " + esc(item.label) + "</label>";
+    }).join("");
+    return '<div class="card"><h3>Supplements</h3>' + boxes +
+      "<p class=\"muted\">Take all three with Meal 1, every day. Creatine goes in the almond milk or in water. Vitamin D and omega-3 need the fat in that meal. One dose each. Do not take a second 5 g of creatine after training. Vitamin C is already in the vegetables, the berries, and the banana.</p></div>";
+  }
+
   function renderToday() {
     var day = dayRecord(selectedDate);
+    (day.foods || []).forEach(function (line) {
+      if (line.food === "creatine") line.meal = "With Meal 1";
+    });
     var host = document.getElementById("today");
     var weekStart = Plan.mondayOf(selectedDate);
     var dates = Plan.weekDates(weekStart);
@@ -265,9 +314,10 @@
               '<select id="add-food">' + addFoodOptions() + "</select>" +
               '<button type="button" class="action-btn" id="add-food-btn">Add food</button>' +
             "</div>" +
-            '<p class="muted">Creatine is 5 g every day. Water target is 3 litres. Set a food to 0 if you skipped it.</p>' +
+            '<p class="muted">Set a food to 0 if you skipped it. Water target is 3 litres across the day.</p>' +
           "</div>"
         : "") +
+      supplementCard(day) +
       '<div class="card">' +
         "<h3>Training</h3>" +
         '<label class="field">Lifting<select id="log-lift">' + lifts + "</select></label>" +
@@ -456,13 +506,14 @@
     var note = document.getElementById("log-note");
     var lift = document.getElementById("log-lift");
     var intervals = document.getElementById("log-intervals");
+    var foods = applySupplements(readFoodsFromDom(current.foods || []));
     return {
       date: selectedDate,
       weightKg: weightInput ? parseWeight(weightInput.value) : current.weightKg,
       dayType: current.dayType,
       lift: lift ? lift.value : current.lift,
       intervals: intervals ? intervals.checked : current.intervals,
-      foods: readFoodsFromDom(current.foods || []),
+      foods: foods,
       note: note ? note.value : current.note,
       updatedAt: current.updatedAt
     };
@@ -483,13 +534,18 @@
     if (target.id === "log-date") {
       if (event.type !== "change") return;
       var draft = captureToday();
-      if (draft.dayType || draft.weightKg != null || draft.note) writeDay(draft);
+      if (draft.dayType || draft.weightKg != null || draft.note || (draft.foods || []).length) writeDay(draft);
       selectedDate = target.value || Plan.todayIso();
       renderToday();
       return;
     }
     if (target.id === "general-notes") return;
     var day = captureToday();
+    if (target.id === "log-creatine" || target.id === "log-vitaminD" || target.id === "log-omega3") {
+      writeDay(day);
+      renderToday();
+      return;
+    }
     if (target.id === "log-weight" && target.value !== "" && day.weightKg == null) return;
     writeDay(day);
     if (target.hasAttribute("data-index")) refreshMacros();
@@ -510,13 +566,19 @@
       var day = captureToday();
       if (nextType === day.dayType) return;
       var currentMenu = Plan.MENUS[day.dayType];
-      var untouched = !day.foods.length || (currentMenu && Plan.sameFoods(day.foods, currentMenu));
+      var plateFoods = (day.foods || []).filter(function (line) {
+        return line.food !== "vitaminD" && line.food !== "omega3";
+      });
+      var untouched = !plateFoods.length || (currentMenu && Plan.sameFoods(plateFoods, currentMenu));
       if (!untouched && day.dayType && day.dayType !== nextType) {
         var ok = window.confirm("Replace the amounts on this day with the " + Plan.DAY_LABELS[nextType].toLowerCase() + " menu?");
         if (!ok) return;
       }
+      var kept = (day.foods || []).filter(function (line) {
+        return line.food === "vitaminD" || line.food === "omega3";
+      });
       day.dayType = nextType;
-      if (untouched || !day.foods.length || day.dayType === nextType) day.foods = Plan.menuCopy(nextType);
+      if (untouched || !plateFoods.length || day.dayType === nextType) day.foods = Plan.menuCopy(nextType).concat(kept);
       writeDay(day);
       renderToday();
       return;
@@ -855,7 +917,7 @@
       '<div class="card"><h3>Intervals, water, creatine</h3>' +
         "<p><strong>Intervals:</strong> 3 sessions a week, 20 minutes, 30 seconds on and 1 minute off. Log them on Today. They are not tied to a fixed weekday.</p>" +
         "<p><strong>Water:</strong> at least 3 litres a day.</p>" +
-        "<p><strong>Creatine:</strong> 5 g every day, including the high day and days without training.</p>" +
+        "<p><strong>With Meal 1, every day:</strong> 5 g creatine, 1,000–2,000 IU vitamin D, and about 1 g EPA+DHA from omega-3. Creatine can go in the almond milk or in water. Vitamin D and omega-3 need the fat in that meal. One dose each. Do not take a second 5 g of creatine after training. Vitamin C is already in the vegetables, the berries, and the banana.</p>" +
         "<p><strong>Keeping muscle:</strong> when you finish the written sets, add a small amount of weight next time. Leave about one repetition in reserve on the presses, rows, and squats. Rest about 2 minutes on those. The four-day split stays as written. Extra workouts will not make the two-month result safer.</p>" +
       "</div>";
   }

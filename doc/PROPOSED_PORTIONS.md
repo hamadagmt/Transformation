@@ -31,7 +31,9 @@ Protein is about **155–160 g** a day, near 1.7 g per kilogram, so the lifting 
 | Bun | grams |
 | Vegetables | raw non-starchy mix (salad, broccoli, peppers, spinach), grams. About 30 kcal per 100 g in the totals below |
 | Olive oil | millilitres |
-| Creatine | 5 g monohydrate, every day, including rest days and the high day |
+| Creatine | 5 g monohydrate, once a day with Meal 1 |
+| Vitamin D | 1,000–2,000 IU, once a day with Meal 1 |
+| Omega-3 | about 1 g EPA+DHA, once a day with Meal 1 |
 
 The old “scoop”, “piece”, and “square” are the weights in that table. Chicken, beef, rice, and potato are cooked weights. Oats and egg whites are weighed before cooking.
 
@@ -53,7 +55,7 @@ About 155 g protein, 212 g carbohydrate, 57 g fat.
 
 **Meal 3.** 140 g cooked chicken breast, 320 g cooked white rice, 250 g vegetables, 15 ml olive oil. About 855 kcal.
 
-**Every day.** 5 g creatine.
+**With Meal 1.** 5 g creatine, stirred into the almond milk or into water. One dose. If Meal 1 is missed, take it with the next meal. Do not take another 5 g after training.
 
 ## Lifting day — about 2,200 kcal
 
@@ -65,7 +67,7 @@ Same meals as the lower day, with more rice and a banana after training. About 1
 
 **Meal 3.** 140 g cooked chicken breast, 360 g cooked white rice, 250 g vegetables, 15 ml olive oil. About 905 kcal.
 
-**After training.** 1 medium banana (118 g) and 5 g creatine. About 105 kcal.
+**After training.** 1 medium banana (118 g). About 105 kcal. Creatine stays with Meal 1.
 
 ## High day — about 2,350 kcal
 
@@ -77,7 +79,7 @@ About 159 g protein, 263 g carbohydrate, 75 g fat. The old 1,100 kcal cheat slid
 
 **Meal 3.** 160 g cooked 90% lean beef, 50 g bun, 200 g cooked potato, 20 g 70% chocolate (2 squares), 150 g vegetables, 10 ml olive oil. About 920 kcal.
 
-**Meal 4.** 45 g whey, 250 ml unsweetened almond milk, 5 g creatine. About 220 kcal.
+**Meal 4.** 45 g whey, 250 ml unsweetened almond milk. About 220 kcal. Creatine was already taken with Meal 1.
 
 ## What changed, and what did not
 

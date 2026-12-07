@@ -23,7 +23,7 @@
     bun: { label: "Bun", unit: "g", hint: "", kcal: 2.7, p: 0.09, c: 0.49, f: 0.04 },
     potato: { label: "Cooked potato", unit: "g", hint: "after cooking", kcal: 0.87, p: 0.019, c: 0.2, f: 0.001 },
     chocolate: { label: "70% dark chocolate", unit: "g", hint: "1 square = 10 g", kcal: 5.98, p: 0.08, c: 0.46, f: 0.43 },
-    creatine: { label: "Creatine monohydrate", unit: "g", hint: "every day", kcal: 0, p: 0, c: 0, f: 0 }
+    creatine: { label: "Creatine monohydrate", unit: "g", hint: "with Meal 1, once a day", kcal: 0, p: 0, c: 0, f: 0 }
   };
 
   var START = {
@@ -59,7 +59,7 @@
       { meal: "Meal 3", food: "rice", amount: 320 },
       { meal: "Meal 3", food: "veg", amount: 250 },
       { meal: "Meal 3", food: "oil", amount: 15 },
-      { meal: "Every day", food: "creatine", amount: 5 }
+      { meal: "With Meal 1", food: "creatine", amount: 5 }
     ],
     lifting: [
       { meal: "Meal 1", food: "eggs", amount: 2 },
@@ -75,7 +75,7 @@
       { meal: "Meal 3", food: "veg", amount: 250 },
       { meal: "Meal 3", food: "oil", amount: 15 },
       { meal: "After training", food: "banana", amount: 118 },
-      { meal: "Every day", food: "creatine", amount: 5 }
+      { meal: "With Meal 1", food: "creatine", amount: 5 }
     ],
     high: [
       { meal: "Meal 1", food: "eggs", amount: 2 },
@@ -97,7 +97,7 @@
       { meal: "Meal 3", food: "oil", amount: 10 },
       { meal: "Meal 4", food: "whey", amount: 45 },
       { meal: "Meal 4", food: "almondMilk", amount: 250 },
-      { meal: "Every day", food: "creatine", amount: 5 }
+      { meal: "With Meal 1", food: "creatine", amount: 5 }
     ]
   };
 
