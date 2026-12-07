@@ -117,42 +117,42 @@
 
   var TRAINING = {
     push: [
-      { fig: "incline", name: "Incline dumbbell press", dose: "4 sets · stop with 1 rep left", how: "Raise the bench a little, about 30 degrees. Lie back and start with the dumbbells at your shoulders. Press them up until your arms are straight, then lower them." },
-      { fig: "dip", name: "Dips", dose: "3 sets · stop with 1 rep left", how: "Hold the bars with straight arms. Bend your elbows and lower until your shoulders drop just below your elbows. Press back up." },
-      { fig: "lateral", name: "Lateral raise", dose: "3 sets · superset", how: "Stand with a light dumbbell in each hand. Lift your arms out to the sides until they are level with your shoulders. Lower slowly.", then: true },
-      { fig: "front", name: "Front raise", dose: "Same 3 sets", how: "Turn your palms toward each other. Lift the dumbbells in front of you to shoulder height, then lower them." },
-      { fig: "overhead", name: "Overhead extension", dose: "Giant set", how: "Hold one dumbbell overhead in both hands. Bend your elbows and lower it behind your head. Straighten your arms again.", then: true },
-      { fig: "pushdown", name: "Pushdown", dose: "Giant set", how: "Stand at the cable and pin your elbows to your sides. Straighten your arms down, then let them bend back.", then: true },
-      { fig: "pushup", name: "Close-grip pushup", dose: "Giant set", how: "Put your hands just inside your shoulders. Lower your chest to the floor with your elbows close to your ribs, then press up." },
+      { fig: "incline", name: "Incline dumbbell press", dose: "4 sets · leave 1 rep in the tank", how: "Set the bench on a small incline. Lie back with the dumbbells at your shoulders. Press them up until your arms are straight, then lower them." },
+      { fig: "dip", name: "Dips", dose: "3 sets · leave 1 rep in the tank", how: "Hold the bars with straight arms. Bend your elbows until your shoulders drop just below them. Press back up." },
+      { fig: "lateral", name: "Side raise", dose: "3 sets · then the next move", how: "Stand with a light dumbbell in each hand. Lift your arms out to the sides until they are level with your shoulders. Lower slowly.", then: true },
+      { fig: "front", name: "Front raise", dose: "Same 3 sets", how: "Palms face each other. Lift the dumbbells in front of you to shoulder height, then lower them." },
+      { fig: "overhead", name: "Overhead extension", dose: "One round, no rest between these three", how: "Hold one dumbbell overhead with both hands. Bend your elbows and lower it behind your head. Straighten your arms.", then: true },
+      { fig: "pushdown", name: "Cable pushdown", dose: "Same round", how: "Stand at the cable. Keep your elbows against your sides. Straighten your arms down, then let them bend.", then: true },
+      { fig: "pushup", name: "Close pushup", dose: "Same round, then rest", how: "Hands just inside your shoulders. Lower your chest to the floor with elbows close to your ribs, then press up." },
       { fig: "crunch", name: "Kneeling cable crunch", dose: "Core", how: "Kneel facing away from the cable and hold the rope beside your head. Curl your ribs down toward your hips." },
       { fig: "legraise", name: "Lying leg raise", dose: "Core", how: "Lie on your back with your legs straight. Raise them until they point at the ceiling. Lower them until they hover just above the floor." },
       { fig: "twist", name: "Russian twist", dose: "Core", how: "Sit, lean back a little, and keep your heels down. Turn your chest from one side to the other." }
     ],
     pull: [
       { fig: "pullover", name: "Cable pullover", dose: "3 sets", how: "Lie on a bench facing the high cable. Start with your arms overhead. Pull the bar in an arc until it is over your chest. Keep a small bend in your elbows." },
-      { fig: "barbellrow", name: "Bent-over barbell row", dose: "4 sets · palms down · stop with 1 rep left", how: "Hinge at your hips until your back is flat and almost level. Pull the bar into your lower ribs, then lower it." },
+      { fig: "barbellrow", name: "Bent-over barbell row", dose: "4 sets · palms down · leave 1 rep in the tank", how: "Bend at your hips until your back is flat and almost level. Pull the bar into your lower ribs, then lower it." },
       { fig: "dbrow", name: "One-arm dumbbell row", dose: "2 sets", how: "Put one hand and one knee on a bench. Let the dumbbell hang. Pull it up to your hip, then lower it." },
-      { fig: "cablerow", name: "Seated cable row", dose: "2 sets · stop with 1 rep left", how: "Sit tall with your arms straight toward the stack. Pull the handle into your stomach, then let your arms straighten." },
-      { fig: "pulldown", name: "Lat pulldown", dose: "2 sets · superset", how: "Sit and pull the bar down to your upper chest. Squeeze your shoulder blades, then let the bar rise.", then: true },
+      { fig: "cablerow", name: "Seated cable row", dose: "2 sets · leave 1 rep in the tank", how: "Sit tall with your arms straight toward the cable. Pull the handle into your stomach, then let your arms straighten." },
+      { fig: "pulldown", name: "Lat pulldown", dose: "2 sets · then the next move", how: "Sit and pull the bar down to your upper chest. Squeeze your shoulder blades, then let the bar rise.", then: true },
       { fig: "upright", name: "Upright row", dose: "2 sets", how: "Stand and hold the bar with your hands close together. Pull it up to your chest by lifting your elbows out to the sides." },
-      { fig: "curl", name: "Incline curl", dose: "3 sets · superset", how: "Lie back on a shallow incline with your arms hanging. Curl the dumbbells up without swinging, then lower them.", then: true },
+      { fig: "curl", name: "Incline curl", dose: "3 sets · then the next move", how: "Lie back on a small incline with your arms hanging. Curl the dumbbells up without swinging, then lower them.", then: true },
       { fig: "hammer", name: "Hammer curl", dose: "3 sets", how: "Keep your palms facing each other. Curl one arm, then the other." },
       { fig: "roller", name: "Ab roller", dose: "Core", how: "Kneel and hold the wheel under your shoulders. Roll forward until your body is long, then pull back. Stop before your lower back sags." },
       { fig: "plank", name: "Plank", dose: "Core", how: "Rest on your forearms and toes. Make a straight line from your head to your heels and hold it." },
       { fig: "climber", name: "Mountain climber", dose: "Core", how: "Start in a pushup position. Drive one knee toward your chest, then switch. Keep your hips low." }
     ],
     legs: [
-      { fig: "goblet", name: "Goblet squat", dose: "4 sets · stop with 1 rep left", how: "Hold one dumbbell against your chest. Sit down between your heels until your hips are at least as low as your knees, then stand up." },
-      { fig: "rdl", name: "Romanian deadlift", dose: "3 sets · stop with 1 rep left", how: "Hold the dumbbells in front of your thighs. Push your hips back and slide the weights down your legs until you feel the back of your thighs. Stand by driving your hips forward. Keep your back flat." },
+      { fig: "goblet", name: "Goblet squat", dose: "4 sets · leave 1 rep in the tank", how: "Hold one dumbbell against your chest. Sit down between your heels until your hips are at least as low as your knees, then stand up." },
+      { fig: "rdl", name: "Romanian deadlift", dose: "3 sets · leave 1 rep in the tank", how: "Hold the dumbbells in front of your thighs. Push your hips back and slide the weights down your legs until the back of your thighs stretch. Stand by pushing your hips forward. Keep your back flat." },
       { fig: "lunge", name: "Reverse lunge", dose: "3 sets · 15 reps each leg", how: "Step one foot backward and lower until the back knee nearly touches the floor. Drive through the front foot to stand." },
       { fig: "stepup", name: "Step-up", dose: "2 sets", how: "Put one foot on a bench. Drive through that foot until you are standing on the bench. Step down with control, then switch legs." }
     ],
     functional: [
       { fig: "pullup", name: "Pull-up", dose: "30 reps in total", how: "Hang from the bar with straight arms. Pull until your chin is over the bar. Rest when you need to, and keep going until you reach 30." },
-      { fig: "swing", name: "Kettlebell swing", dose: "3 rounds · superset", how: "Hinge and snap your hips so the kettlebell floats to chest height. Keep your arms loose. Switch hands each rep.", then: true },
+      { fig: "swing", name: "Kettlebell swing", dose: "3 rounds · then the next move", how: "Push your hips back, then snap them forward so the kettlebell floats to chest height. Keep your arms loose. Switch hands each rep.", then: true },
       { fig: "thruster", name: "Squat to overhead press", dose: "Same 3 rounds", how: "Hold the kettlebell at your shoulder. Squat down, then stand and press it overhead in the same breath." },
-      { fig: "burpee", name: "Burpee with a pushup", dose: "3 sets · superset", how: "Drop to the floor, do one pushup, jump your feet in, and stand up.", then: true },
-      { fig: "slam", name: "Medicine-ball slam", dose: "3 sets · superset", how: "Lift the ball overhead and slam it into the floor. Pick it up and repeat.", then: true },
+      { fig: "burpee", name: "Burpee with a pushup", dose: "3 sets · then the next move", how: "Drop to the floor, do one pushup, jump your feet in, and stand up.", then: true },
+      { fig: "slam", name: "Medicine-ball slam", dose: "3 sets · then the next move", how: "Lift the ball overhead and throw it into the floor. Pick it up and repeat.", then: true },
       { fig: "oblique", name: "Oblique twist", dose: "Same 3 sets", how: "Hold the ball at your chest. Turn your shoulders from one side to the other. Keep your hips facing forward." }
     ]
   };
