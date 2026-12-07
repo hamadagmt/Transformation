@@ -1,0 +1,26 @@
+---
+description: Standing context for the transformation hub so a new chat knows the plan, the live site, and what not to change
+alwaysApply: true
+---
+
+# Transformation hub
+
+Personal plan from 91 kg to 80 kg. One HTML page. The log lives in the browser, and in Supabase once the page is signed in.
+
+## Read first
+
+- `plan.md` — current status and next steps
+- `doc/original-program.md` — the plan as first written
+- `doc/CONTENT_REVIEW.md` — why the written portions are too low
+- `doc/PROPOSED_PORTIONS.md` — corrected menus, not applied yet
+- `doc/INTERACTIVE_SPEC.md` — the page to build later
+- `doc/ADAPTIVE_PLAN.md` — weekly weight average changes macros only
+
+## Current facts
+
+- Public repo: https://github.com/hamadagmt/Transformation
+- Live page: https://hamadagmt.github.io/Transformation/
+- `index.html` is the daily hub. Starting menus are the proposed portions: about 1,870 / 2,080 / 2,180 kcal, protein near 130 g, 5 g creatine every day.
+- A week with at least 5 weigh-ins can propose a calorie change of at most 200 kcal for the next week. Protein stays. The user accepts the proposal or keeps the current targets. The meal list and the training split do not change.
+- The browser keeps the log. Supabase (`supabase/schema.sql`) is what shares it between the phone and the computer. The project URL and anon key stay in the browser.
+- Do not commit `Token.txt`. It is listed in `.gitignore`.

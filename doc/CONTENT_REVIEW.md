@@ -46,4 +46,4 @@ Also, before building a daily tool: cap the cheat meal at the written 1,000–1,
 
 `index.html` was left unchanged when this note was added.
 
-The later daily weigh-in, weekly average, and macro-only adjustments are specified in [ADAPTIVE_PLAN.md](ADAPTIVE_PLAN.md). They are not part of this review and not part of the current page.
+The later daily weigh-in, weekly average, and macro-only adjustments are specified in [ADAPTIVE_PLAN.md](ADAPTIVE_PLAN.md) and are what the current page uses. This review stays the record of why the original portions were too low.

@@ -1,6 +1,8 @@
 # Original program
 
-Personal plan to go from **91 kg** to **80 kg** with carb cycling, a 4-day gym split, and three short interval sessions. The current app is one HTML page. The interface (keep this page, or build something else such as an Android app) is not decided yet.
+This file is the program as first written. The live page now logs the day and uses the portions in [PROPOSED_PORTIONS.md](PROPOSED_PORTIONS.md). The lists below are the earlier version.
+
+Personal plan to go from **91 kg** to **80 kg** with carb cycling, a 4-day gym split, and three short interval sessions.
 
 The working page is [`index.html`](../index.html) in the project root.
 

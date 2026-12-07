@@ -1,8 +1,6 @@
 # Interactive page spec
 
-Build this only after this file is the agreed guide. An earlier pass at the page was halted. Do not change `index.html` while this spec is still the next step.
-
-The page has three jobs. It stays one page, in the same visual style as the current hub.
+This is the guide for `index.html`. The page has three jobs. It stays one page, in the same visual style as the original hub.
 
 ## 1. Read the program
 

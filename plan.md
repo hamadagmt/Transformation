@@ -16,17 +16,18 @@ The review is written in `doc/CONTENT_REVIEW.md`. Findings:
 
 - `doc/original-program.md` — the original program, moved out of the root README
 - `doc/CONTENT_REVIEW.md` — the review
-- `doc/ADAPTIVE_PLAN.md` — the later weigh-in feature
-- `doc/PROPOSED_PORTIONS.md` — corrected portions, written and waiting for review
+- `doc/ADAPTIVE_PLAN.md` — weekly weight average changes macros only, including the step size now used on the page
+- `doc/PROPOSED_PORTIONS.md` — the working menus (about 1,870 / 2,080 / 2,180 kcal)
 
-Root `README.md` is a short project readme: what this is, a pointer to `index.html`, and links into `doc/`. `plan.md` stays in the root. `index.html` stays unchanged. `doc/PROPOSED_PORTIONS.md` now exists (about 1,870 / 2,080 / 2,180 kcal). It is not applied to the page.
+Root `README.md` is a short project readme. `plan.md` stays in the root.
 
-## 3. Adaptive tracking — specified, not built
+## 3. Adaptive tracking — on the page
 
-`doc/ADAPTIVE_PLAN.md` holds the weigh-in rule: daily weight, weekly average, macro-only changes. `doc/INTERACTIVE_SPEC.md` is the page spec that uses that rule. The page would let the user read the original program and the proposed portions, log food and training each day, and set next week's calorie and macro targets from the weekly average weight. An earlier attempt to build that page was halted. `index.html` was not changed.
+`index.html` reads the working plan and the earlier lists, logs each day, and proposes next week's calorie and macro targets from the weekly average weight. The rule is in `doc/ADAPTIVE_PLAN.md`: at least 5 weigh-ins in each of two weeks, protein stays near 130 g, a change is at most 200 kcal, and nothing moves until the user accepts it.
+
+The browser keeps a copy of the log. The same log on a phone and a computer needs the Supabase project in `supabase/schema.sql`. The project URL and anon key stay in the browser.
 
 ## 4. Next steps
 
-1. Treat `doc/INTERACTIVE_SPEC.md` as the next step before any build. Do not change `index.html` until that spec is the guide for the work.
-2. The starting menus in that spec are `doc/PROPOSED_PORTIONS.md` (about 1,870 / 2,080 / 2,180 kcal, protein near 130 g, 5 g creatine every day).
-3. Build the page from the spec: read the program, log each day, then adjust next week's macros only, using `doc/ADAPTIVE_PLAN.md`.
+1. Create the Supabase project, run `supabase/schema.sql`, and sign in on the phone and on the computer.
+2. Publish this page when the phone should pick it up. The live site stays on the previous file until this folder is pushed.

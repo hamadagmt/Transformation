@@ -1,6 +1,6 @@
 # Adaptive macro tracking
 
-Design requirement for a later app or platform. Do not add this to `index.html`.
+The daily page uses this rule. Weekly weight changes calorie, carbohydrate, and fat targets only. Protein stays. The meal list, the four-day lifting split, the interval sessions, creatine, and the water target stay as written.
 
 ## What the user wants
 
@@ -19,9 +19,17 @@ Macros only. The proposal changes calorie, protein, carbohydrate, and fat target
 - Compare this week's average with the previous week's average. That change is the rate.
 - The app **proposes** new macro targets for about the next three days. The user accepts them or keeps the current targets. Nothing changes silently.
 - Protein stays the anchor. Calorie changes land on carbohydrate and fat.
-- If the weekly average is falling faster than about 0.5–1% of body weight per week, propose more calories. If the average is flat or up after a full week of logs, propose a small calorie cut. The numbers in [CONTENT_REVIEW.md](CONTENT_REVIEW.md) are why: the written portions are already near 1,100 kcal on low days, and the adaptive feature must not treat that as the floor.
-- Starting macro targets come from the revised plan, after portions are raised and units are defined. This feature adjusts those targets. It does not invent the first ones from the current sliders.
+- If the weekly average is falling faster than about 0.5–1% of body weight per week, propose more calories. If the average is flat, up, or falling slower than 0.5%, propose a calorie cut. The numbers in [CONTENT_REVIEW.md](CONTENT_REVIEW.md) are why: the old written portions were near 1,100 kcal on low days, and this feature must not treat that as the floor.
+- Starting macro targets come from [PROPOSED_PORTIONS.md](PROPOSED_PORTIONS.md): about 1,870 / 2,080 / 2,180 kcal, protein 132 / 135 / 131 g. This feature adjusts those targets. It does not invent the first ones from the old sliders.
 
-## Out of scope for the current page
+## Step size
 
-`index.html` stays a static plan with sliders and a notes box. No weigh-in form, no weekly average, and no macro proposal until a real app or platform is built.
+A week counts when it has at least 5 weigh-ins. The rate is the previous week's average minus this week's average.
+
+- The band is 0.5–1% of the latest weekly average.
+- Each 0.1 kg outside that band moves the day by 110 kcal.
+- One week changes calories by at most 200 kcal, up or down.
+- Protein grams stay at the starting anchor for that day type.
+- About 70% of the calorie change goes to carbohydrate and about 30% to fat. Fat does not go below 45 g. The lower day does not go below 1,600 kcal, the lifting day below 1,750 kcal, or the high day below 1,850 kcal.
+- The page proposes the change. The user accepts it or keeps the current targets. The previous targets stay available to put back.
+- The first proposal waits until two weeks each have at least 5 weigh-ins. On a Sunday, the week that is ending can be the week under review.
