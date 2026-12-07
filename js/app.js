@@ -6,6 +6,7 @@
   var URL_KEY = "hub_supabase_url";
   var ANON_KEY = "hub_supabase_key";
   var LEGACY_NOTES = "hamada_transformation_notes";
+  var META_FOOD = "__hub__";
 
   var state = loadState();
   var selectedDate = Plan.todayIso();
@@ -36,7 +37,11 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        next.days = parsed.days || {};
+        var days = parsed.days || {};
+        Object.keys(days).forEach(function (date) {
+          days[date] = normalizeDay(days[date], date);
+        });
+        next.days = days;
         next.targetsByWeek = parsed.targetsByWeek || {};
         next.decisions = parsed.decisions || {};
         next.notes = parsed.notes || "";
@@ -107,13 +112,93 @@
       lift: "",
       intervals: false,
       foods: [],
+      mealsDone: {},
       note: "",
       updatedAt: new Date().toISOString()
     };
   }
 
+  function normalizeDay(day, date) {
+    var base = blankDay(date || (day && day.date) || "");
+    if (!day || typeof day !== "object") return base;
+    var parsed = splitStoredFoods(day.foods || []);
+    return {
+      date: day.date || base.date,
+      weightKg: day.weightKg == null ? null : day.weightKg,
+      dayType: day.dayType || "",
+      lift: day.lift || "",
+      intervals: !!day.intervals,
+      foods: parsed.foods,
+      mealsDone: day.mealsDone && typeof day.mealsDone === "object"
+        ? Object.assign({}, day.mealsDone)
+        : parsed.mealsDone,
+      note: day.note || "",
+      updatedAt: day.updatedAt || base.updatedAt
+    };
+  }
+
   function dayRecord(date) {
-    return state.days[date] || blankDay(date);
+    var day = state.days[date];
+    if (!day) return blankDay(date);
+    if (!day.mealsDone || typeof day.mealsDone !== "object") {
+      day = normalizeDay(day, date);
+      state.days[date] = day;
+    }
+    return day;
+  }
+
+  function splitStoredFoods(foods) {
+    var mealsDone = {};
+    var lines = [];
+    (foods || []).forEach(function (line) {
+      if (line && line.food === META_FOOD) {
+        if (line.mealsDone && typeof line.mealsDone === "object") {
+          mealsDone = Object.assign({}, line.mealsDone);
+        }
+        return;
+      }
+      lines.push(line);
+    });
+    return { foods: lines, mealsDone: mealsDone };
+  }
+
+  function foodsForStorage(day) {
+    var foods = (day.foods || []).filter(function (line) {
+      return !line || line.food !== META_FOOD;
+    }).map(function (line) {
+      return { meal: line.meal, food: line.food, amount: line.amount };
+    });
+    var done = day.mealsDone || {};
+    var keys = Object.keys(done).filter(function (meal) { return done[meal]; });
+    if (keys.length) {
+      var payload = {};
+      keys.forEach(function (meal) { payload[meal] = true; });
+      foods.push({ meal: "", food: META_FOOD, amount: 0, mealsDone: payload });
+    }
+    return foods;
+  }
+
+  function mealIsCheckable(meal) {
+    return meal && meal !== "Extra" && meal !== "With Meal 1";
+  }
+
+  function plannedMealAmounts(dayType, meal) {
+    var map = {};
+    if (!dayType || !Plan.MENUS[dayType]) return map;
+    Plan.MENUS[dayType].forEach(function (line) {
+      if (line.meal !== meal) return;
+      map[line.food] = line.amount;
+    });
+    return map;
+  }
+
+  function applyMealPlanned(foods, dayType, meal) {
+    var planned = plannedMealAmounts(dayType, meal);
+    return (foods || []).map(function (line) {
+      var next = { meal: line.meal, food: line.food, amount: line.amount };
+      if (next.meal === meal && planned[next.food] != null) next.amount = planned[next.food];
+      return next;
+    });
   }
 
   function writeDay(day) {
@@ -151,8 +236,9 @@
   function foodRows(day) {
     var groups = [];
     var index = {};
+    var mealsDone = day.mealsDone || {};
     (day.foods || []).forEach(function (line, i) {
-      if (line.food === "vitaminD" || line.food === "omega3") return;
+      if (line.food === "vitaminD" || line.food === "omega3" || line.food === META_FOOD) return;
       if (index[line.meal] == null) {
         index[line.meal] = groups.length;
         groups.push({ meal: line.meal, lines: [] });
@@ -160,6 +246,13 @@
       groups[index[line.meal]].lines.push({ line: line, index: i });
     });
     return groups.map(function (group) {
+      var done = !!mealsDone[group.meal];
+      var checkable = mealIsCheckable(group.meal);
+      var head = checkable
+        ? '<div class="meal-head"><h4>' + esc(group.meal) + "</h4>" +
+            '<label class="meal-done"><input type="checkbox" data-meal-done="' + esc(group.meal) + '"' +
+            (done ? " checked" : "") + "> Ate as planned</label></div>"
+        : "<h4>" + esc(group.meal) + "</h4>";
       var rows = group.lines.map(function (item) {
         var food = Plan.FOODS[item.line.food];
         if (!food) return "";
@@ -169,12 +262,13 @@
             '<label for="food-' + item.index + '">' + esc(food.label) +
               '<span>' + esc(food.unit) + (food.hint ? " · " + esc(food.hint) : "") + "</span>" +
             "</label>" +
-            '<input id="food-' + item.index + '" type="number" min="0" step="1" inputmode="decimal" data-index="' + item.index + '" value="' + esc(item.line.amount) + '">' +
+            '<input id="food-' + item.index + '" type="number" min="0" step="1" inputmode="decimal" data-index="' + item.index + '" value="' + esc(item.line.amount) + '"' +
+              (done ? " disabled" : "") + ">" +
             (extra ? '<button type="button" class="text-btn" data-remove="' + item.index + '">Remove</button>' : "") +
           "</div>"
         );
       }).join("");
-      return '<div class="meal-item-box"><h4>' + esc(group.meal) + "</h4>" + rows + "</div>";
+      return '<div class="meal-item-box' + (done ? " done" : "") + '">' + head + rows + "</div>";
     }).join("");
   }
 
@@ -217,6 +311,11 @@
     return counts;
   }
 
+  function thisWeekWeighProgress() {
+    var weekStart = Plan.mondayOf(Plan.todayIso());
+    return Plan.weekAverage(state.days, weekStart);
+  }
+
   function renderHeader() {
     var weight = latestWeight();
     var line = document.getElementById("header-line");
@@ -225,7 +324,41 @@
     if (weight != null) {
       text += " · latest " + num(weight, 1) + " kg · " + num(weight - 80, 1) + " kg to go";
     }
+    var progress = thisWeekWeighProgress();
+    text += " · " + progress.count + " of " + Plan.MIN_WEIGH_INS + " weigh-ins";
     line.textContent = text;
+  }
+
+  function weekReadinessCard() {
+    var today = Plan.todayIso();
+    var thisStart = Plan.mondayOf(today);
+    var prevStart = Plan.addDays(thisStart, -7);
+    var thisWeek = Plan.weekAverage(state.days, thisStart);
+    var prevWeek = Plan.weekAverage(state.days, prevStart);
+    var need = Plan.MIN_WEIGH_INS;
+    var avgText = thisWeek.avg == null ? "no average yet" : "avg " + num(thisWeek.avg, 2) + " kg";
+    var thisLine = thisWeek.count + " of " + need + " weigh-ins · " + avgText;
+    var prevLine;
+    if (prevWeek.count === 0) {
+      prevLine = "Previous week: no weigh-ins yet.";
+    } else if (prevWeek.enough) {
+      prevLine = "Previous week: " + prevWeek.count + " of " + need + " · avg " + num(prevWeek.avg, 2) + " kg.";
+    } else {
+      prevLine = "Previous week: " + prevWeek.count + " of " + need + " (need " + (need - prevWeek.count) + " more).";
+    }
+    var readyHint;
+    if (thisWeek.enough && prevWeek.enough) {
+      readyHint = "Both weeks have enough weigh-ins for a Sunday proposal.";
+    } else if (!thisWeek.enough && !prevWeek.enough) {
+      readyHint = "A proposal needs " + need + " weigh-ins in each of two weeks.";
+    } else if (!thisWeek.enough) {
+      readyHint = "Need " + (need - thisWeek.count) + " more weigh-in" + (need - thisWeek.count === 1 ? "" : "s") + " this week.";
+    } else {
+      readyHint = "This week is ready. Previous week still needs " + (need - prevWeek.count) + " more.";
+    }
+    return '<div class="card"><h3>This week\'s weigh-ins</h3>' +
+      '<p class="week-progress"><strong>' + esc(thisLine) + "</strong></p>" +
+      '<p class="muted">' + esc(prevLine) + " " + esc(readyHint) + "</p></div>";
   }
 
   var SUPPLEMENTS = [
@@ -320,7 +453,7 @@
               '<select id="add-food">' + addFoodOptions() + "</select>" +
               '<button type="button" class="action-btn" id="add-food-btn">Add food</button>' +
             "</div>" +
-            '<p class="muted">Enter 0 for anything you skipped. Vegetables are broccoli, peppers, or tomatoes. Use iodized salt and fortified almond milk. Drink 3 litres of water.</p>' +
+            '<p class="muted">Tick Ate as planned when a meal matches the menu. Uncheck to edit grams. Enter 0 for anything you skipped. Vegetables are broccoli, peppers, or tomatoes. Drink 3 litres of water.</p>' +
           "</div>"
         : "") +
       supplementCard(day) +
@@ -484,6 +617,7 @@
   function renderWeek() {
     var host = document.getElementById("week");
     host.innerHTML =
+      weekReadinessCard() +
       proposalCard() +
       '<div class="card"><h3>Recent weeks</h3>' + historyTable() +
         '<label class="field">Notes<textarea id="general-notes" placeholder="Anything that is not one day">' + esc(state.notes || "") + "</textarea></label>" +
@@ -492,6 +626,7 @@
           '<label class="action-btn file-btn">Import backup<input id="import-log" type="file" accept="application/json"></label>' +
         "</div></div>" +
       accountCard();
+    renderHeader();
   }
 
   function readFoodsFromDom(existing) {
@@ -499,12 +634,24 @@
       return { meal: line.meal, food: line.food, amount: line.amount };
     });
     document.querySelectorAll("#today input[data-index]").forEach(function (input) {
+      if (input.disabled) return;
       var index = Number(input.getAttribute("data-index"));
       var amount = Number(input.value);
       if (!foods[index]) return;
       foods[index].amount = isFinite(amount) && amount >= 0 ? amount : 0;
     });
     return foods;
+  }
+
+  function readMealsDoneFromDom(existing) {
+    var next = Object.assign({}, existing || {});
+    document.querySelectorAll("#today input[data-meal-done]").forEach(function (box) {
+      var meal = box.getAttribute("data-meal-done");
+      if (!meal) return;
+      if (box.checked) next[meal] = true;
+      else delete next[meal];
+    });
+    return next;
   }
 
   function captureToday() {
@@ -523,6 +670,7 @@
       lift: lift ? lift.value : current.lift,
       intervals: intervals ? intervals.checked : current.intervals,
       foods: foods,
+      mealsDone: readMealsDoneFromDom(current.mealsDone),
       note: note ? note.value : current.note,
       updatedAt: current.updatedAt
     };
@@ -549,6 +697,20 @@
       return;
     }
     if (target.id === "general-notes") return;
+    if (target.hasAttribute("data-meal-done")) {
+      if (event.type !== "change") return;
+      var meal = target.getAttribute("data-meal-done");
+      var dayDone = captureToday();
+      if (target.checked) {
+        dayDone.mealsDone[meal] = true;
+        dayDone.foods = applyMealPlanned(dayDone.foods, dayDone.dayType, meal);
+      } else {
+        delete dayDone.mealsDone[meal];
+      }
+      writeDay(dayDone);
+      renderToday();
+      return;
+    }
     var day = captureToday();
     if (target.id === "log-creatine" || target.id === "log-vitaminD" || target.id === "log-omega3") {
       writeDay(day);
@@ -576,7 +738,7 @@
       if (nextType === day.dayType) return;
       var currentMenu = Plan.MENUS[day.dayType];
       var plateFoods = (day.foods || []).filter(function (line) {
-        return line.food !== "vitaminD" && line.food !== "omega3";
+        return line.food !== "vitaminD" && line.food !== "omega3" && line.food !== META_FOOD;
       });
       var untouched = !plateFoods.length || (currentMenu && Plan.sameFoods(plateFoods, currentMenu));
       if (!untouched && day.dayType && day.dayType !== nextType) {
@@ -587,7 +749,10 @@
         return line.food === "vitaminD" || line.food === "omega3";
       });
       day.dayType = nextType;
-      if (untouched || !plateFoods.length || day.dayType === nextType) day.foods = Plan.menuCopy(nextType).concat(kept);
+      if (untouched || !plateFoods.length || day.dayType === nextType) {
+        day.foods = Plan.menuCopy(nextType).concat(kept);
+        day.mealsDone = {};
+      }
       writeDay(day);
       renderToday();
       return;
@@ -677,6 +842,7 @@
         return line.food === "vitaminD" || line.food === "omega3";
       });
       day.foods = Plan.menuCopy(day.dayType).concat(kept);
+      day.mealsDone = {};
       writeDay(day);
     }
     saveLocal();
@@ -701,7 +867,11 @@
       try {
         var parsed = JSON.parse(reader.result);
         if (!parsed || typeof parsed !== "object" || !parsed.days) throw new Error("missing days");
-        state.days = Object.assign({}, state.days, parsed.days);
+        var mergedDays = Object.assign({}, state.days, parsed.days);
+        Object.keys(mergedDays).forEach(function (date) {
+          mergedDays[date] = normalizeDay(mergedDays[date], date);
+        });
+        state.days = mergedDays;
         state.targetsByWeek = Object.assign({}, state.targetsByWeek, parsed.targetsByWeek || {});
         state.decisions = Object.assign({}, state.decisions, parsed.decisions || {});
         if (parsed.notes) state.notes = parsed.notes;
@@ -743,7 +913,7 @@
   }
 
   function remoteDay(row) {
-    return {
+    return normalizeDay({
       date: row.date,
       weightKg: row.weight_kg == null ? null : Number(row.weight_kg),
       dayType: row.day_type || "",
@@ -752,7 +922,7 @@
       foods: row.foods || [],
       note: row.note || "",
       updatedAt: row.updated_at
-    };
+    }, row.date);
   }
 
   function dayPayload(day, userId) {
@@ -763,7 +933,7 @@
       day_type: day.dayType || null,
       lift: day.lift || null,
       intervals: !!day.intervals,
-      foods: day.foods || [],
+      foods: foodsForStorage(day),
       note: day.note || "",
       updated_at: day.updatedAt || new Date().toISOString()
     };

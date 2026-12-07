@@ -192,12 +192,35 @@
         .bar span { display: block; height: 100%; background: var(--accent); }
         .meal-item-box { padding: 4px 0 8px; margin-bottom: 4px; border-top: 1px solid var(--border); }
         .meal-item-box:first-of-type { border-top: none; }
-        .meal-item-box h4 { margin: 8px 0; color: var(--text-light); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .meal-item-box.done { opacity: 0.92; }
+        .meal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+        .meal-item-box h4 { margin: 0; color: var(--text-light); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .meal-done {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+        .meal-done input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); flex-shrink: 0; }
         .food-row { display: grid; grid-template-columns: 1fr 104px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
         .food-row label { font-weight: 600; font-size: 0.95rem; }
         .food-row label span { display: block; font-weight: 500; color: var(--text-light); font-size: 0.75rem; }
+        .food-row input:disabled { opacity: 0.65; background: #f8fafc; }
         .check { display: flex; gap: 10px; align-items: center; font-weight: 600; margin: 12px 0; }
         .check input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+        .week-progress { margin: 0 0 10px; font-size: 0.95rem; }
+        .week-progress strong { color: var(--ink); }
         table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
         th { color: var(--text-light); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
