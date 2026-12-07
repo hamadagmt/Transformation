@@ -143,7 +143,7 @@
     ],
     legs: [
       { fig: "goblet", name: "Goblet squat", dose: "4 sets · leave 1 rep in the tank", how: "Hold one dumbbell against your chest. Sit down between your heels until your hips are at least as low as your knees, then stand up." },
-      { fig: "rdl", name: "Romanian deadlift", dose: "3 sets · leave 1 rep in the tank", how: "Hold the dumbbells in front of your thighs. Push your hips back and slide the weights down your legs until the back of your thighs stretch. Stand by pushing your hips forward. Keep your back flat." },
+      { fig: "rdl", name: "Romanian deadlift", dose: "3 sets · leave 1 rep in the tank", how: "Hold the bar in front of your thighs. Push your hips back and slide the bar down your legs until the back of your thighs stretch. Stand by pushing your hips forward. Keep your back flat." },
       { fig: "lunge", name: "Reverse lunge", dose: "3 sets · 15 reps each leg", how: "Step one foot backward and lower until the back knee nearly touches the floor. Drive through the front foot to stand." },
       { fig: "stepup", name: "Step-up", dose: "2 sets", how: "Put one foot on a bench. Drive through that foot until you are standing on the bench. Step down with control, then switch legs." }
     ],
