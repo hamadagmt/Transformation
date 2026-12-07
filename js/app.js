@@ -9,6 +9,11 @@
 
   var state = loadState();
   var selectedDate = Plan.todayIso();
+  var trainingDay = 0;
+  try {
+    var savedDay = Number(sessionStorage.getItem("hub_training_day"));
+    if (isFinite(savedDay) && savedDay >= 0 && savedDay <= 4) trainingDay = savedDay;
+  } catch (err) {}
   var saveTimer = null;
   var syncTimer = null;
   var client = null;
@@ -140,6 +145,7 @@
     if (tabId === "week") renderWeek();
     if (tabId === "plan") renderPlan();
     if (tabId === "today") renderToday();
+    if (tabId === "training") renderTraining();
   }
 
   function foodRows(day) {
@@ -932,33 +938,76 @@
       esc(move.name) + ' start and finish" loading="lazy" width="400" height="300">';
   }
 
+  var TRAINING_DAYS = [
+    { key: "push", short: "Day 1", label: "Push", title: "Day 1: Push and core" },
+    { key: "pull", short: "Day 2", label: "Pull", title: "Day 2: Pull and core" },
+    { key: "legs", short: "Day 3", label: "Legs", title: "Day 3: Legs" },
+    { key: "functional", short: "Day 4", label: "Full", title: "Day 4: Functional full body" },
+    { key: "tips", short: "Tips", label: "Extra", title: "Between the lifting days" }
+  ];
+
+  function setTrainingDay(index) {
+    if (index < 0 || index >= TRAINING_DAYS.length) return;
+    trainingDay = index;
+    try { sessionStorage.setItem("hub_training_day", String(trainingDay)); } catch (err) {}
+    renderTraining();
+    window.scrollTo(0, 0);
+  }
+
   function renderTraining() {
     var host = document.getElementById("training");
-    var blocks = [
-      ["push", "Day 1: Push and core"],
-      ["pull", "Day 2: Pull and core"],
-      ["legs", "Day 3: Legs"],
-      ["functional", "Day 4: Functional full body"]
-    ].map(function (item) {
-      var moves = Plan.TRAINING[item[0]].map(function (move) {
+    var day = TRAINING_DAYS[trainingDay] || TRAINING_DAYS[0];
+    var tabs = TRAINING_DAYS.map(function (item, i) {
+      return '<button type="button" class="day-btn' + (i === trainingDay ? " active" : "") +
+        '" data-training-day="' + i + '">' + esc(item.short) +
+        "<small>" + esc(item.label) + "</small></button>";
+    }).join("");
+
+    var body;
+    if (day.key === "tips") {
+      body =
+        '<div class="card"><h3>' + esc(day.title) + "</h3>" +
+          "<p><strong>Intervals:</strong> 3 times a week, on the lower days. 20 minutes. Work 30 seconds, rest 1 minute. Tick them on Today.</p>" +
+          "<p><strong>Water:</strong> at least 3 litres a day.</p>" +
+          "<p><strong>With Meal 1:</strong> 5 g creatine, 1,000–2,000 IU vitamin D, and about 1 g EPA+DHA. One dose. Do not take a second creatine after training.</p>" +
+          "<p><strong>Getting stronger:</strong> when the sets feel easy, add a little weight next time. On presses, rows, squats, and dips, stop when you could still do one more rep. Rest about 2 minutes on those.</p>" +
+        "</div>";
+    } else {
+      var moves = Plan.TRAINING[day.key].map(function (move) {
         return '<div class="lift">' + figure(move) +
           "<div><h4>" + esc(move.name) + "</h4>" +
           '<p class="dose">' + esc(move.dose) + "</p>" +
           '<p class="how">' + esc(move.how) + "</p></div></div>" +
           (move.then ? '<p class="then">No rest. Do the next move.</p>' : "");
       }).join("");
-      return '<div class="card"><h3>' + item[1] + "</h3>" +
-        '<p class="muted">Each picture shows the start on the left and the finish on the right. Read the sentence, then do the sets.</p>' +
-        moves + "</div>";
-    }).join("");
-    host.innerHTML = blocks +
-      '<div class="card"><h3>Between the lifting days</h3>' +
-        "<p><strong>Intervals:</strong> 3 times a week, on the lower days. 20 minutes. Work 30 seconds, rest 1 minute. Tick them on Today.</p>" +
-        "<p><strong>Water:</strong> at least 3 litres a day.</p>" +
-        "<p><strong>With Meal 1:</strong> 5 g creatine, 1,000–2,000 IU vitamin D, and about 1 g EPA+DHA. One dose. Do not take a second creatine after training.</p>" +
-        "<p><strong>Getting stronger:</strong> when the sets feel easy, add a little weight next time. On presses, rows, squats, and dips, stop when you could still do one more rep. Rest about 2 minutes on those.</p>" +
+      body =
+        '<div class="card"><h3>' + esc(day.title) + "</h3>" +
+          '<p class="muted">Each picture shows the start on the left and the finish on the right. Read the sentence, then do the sets.</p>' +
+          moves + "</div>";
+    }
+
+    var prevDisabled = trainingDay === 0 ? " disabled" : "";
+    var nextDisabled = trainingDay === TRAINING_DAYS.length - 1 ? " disabled" : "";
+    var nav =
+      '<div class="day-nav">' +
+        '<button type="button" class="action-btn keep-btn" data-training-nav="-1"' + prevDisabled + ">Previous</button>" +
+        '<button type="button" class="action-btn" data-training-nav="1"' + nextDisabled + ">Next day</button>" +
       "</div>";
+
+    host.innerHTML = '<div class="day-tabs">' + tabs + "</div>" + body + nav;
   }
+
+  document.getElementById("training").addEventListener("click", function (event) {
+    var dayBtn = event.target.closest("[data-training-day]");
+    if (dayBtn) {
+      setTrainingDay(Number(dayBtn.getAttribute("data-training-day")));
+      return;
+    }
+    var navBtn = event.target.closest("[data-training-nav]");
+    if (navBtn && !navBtn.disabled) {
+      setTrainingDay(trainingDay + Number(navBtn.getAttribute("data-training-nav")));
+    }
+  });
 
   renderToday();
   renderPlan();

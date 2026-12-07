@@ -118,6 +118,7 @@
             font-weight: 600;
             font-size: 0.95rem;
         }
+        .action-btn:disabled { opacity: 0.4; cursor: default; }
         .keep-btn { background: white; color: var(--ink); border: 1px solid var(--border); }
         .text-btn {
             background: transparent;
@@ -217,6 +218,44 @@
         .dose { margin: 4px 0 0; color: var(--accent); font-size: 1rem; font-weight: 700; }
         .lift .how { margin: 8px 0 0; font-size: 1.08rem; line-height: 1.45; }
         .then { margin: 0; padding: 10px 12px; background: #f0fdfa; color: #0f766e; border-radius: 10px; font-size: 0.98rem; font-weight: 700; }
+        .day-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 14px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+        .day-btn {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 4px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-light);
+            text-align: center;
+            font-size: 0.82rem;
+            line-height: 1.2;
+        }
+        .day-btn small {
+            display: block;
+            font-weight: 600;
+            font-size: 0.68rem;
+            letter-spacing: 0.02em;
+            opacity: 0.85;
+        }
+        .day-btn.active { background: var(--ink); color: white; }
+        .day-nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .day-nav .action-btn { flex: 1; }
         details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
         code { font-size: 0.85rem; background: #f1f5f9; padding: 1px 5px; border-radius: 6px; }
         .setup { padding-left: 18px; }
@@ -224,7 +263,8 @@
         @media (max-width: 700px) {
             body { padding: 18px 14px calc(92px + env(safe-area-inset-bottom)); }
             header h1 { font-size: 1.6rem; }
-            .tab-btn { min-height: 44px; }
+            .tab-btn, .day-btn { min-height: 44px; }
+            .day-btn { font-size: 0.78rem; }
             .nav-tabs {
                 position: fixed;
                 left: 12px;
