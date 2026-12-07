@@ -27,9 +27,9 @@
   };
 
   var START = {
-    lower: { kcal: 1870, p: 132, c: 209, f: 55 },
-    lifting: { kcal: 2080, p: 135, c: 258, f: 56 },
-    high: { kcal: 2180, p: 131, c: 265, f: 69 }
+    lower: { kcal: 1990, p: 155, c: 212, f: 57 },
+    lifting: { kcal: 2200, p: 159, c: 261, f: 58 },
+    high: { kcal: 2350, p: 159, c: 263, f: 75 }
   };
 
   var KCAL_FLOOR = { lower: 1600, lifting: 1750, high: 1850 };
@@ -48,7 +48,7 @@
   var MENUS = {
     lower: [
       { meal: "Meal 1", food: "eggs", amount: 2 },
-      { meal: "Meal 1", food: "whey", amount: 30 },
+      { meal: "Meal 1", food: "whey", amount: 60 },
       { meal: "Meal 1", food: "almondMilk", amount: 300 },
       { meal: "Meal 2", food: "yogurt", amount: 200 },
       { meal: "Meal 2", food: "almondButter", amount: 30 },
@@ -63,7 +63,7 @@
     ],
     lifting: [
       { meal: "Meal 1", food: "eggs", amount: 2 },
-      { meal: "Meal 1", food: "whey", amount: 30 },
+      { meal: "Meal 1", food: "whey", amount: 60 },
       { meal: "Meal 1", food: "almondMilk", amount: 300 },
       { meal: "Meal 2", food: "yogurt", amount: 200 },
       { meal: "Meal 2", food: "almondButter", amount: 30 },
@@ -89,13 +89,13 @@
       { meal: "Meal 2", food: "banana", amount: 118 },
       { meal: "Meal 2", food: "rice", amount: 100 },
       { meal: "Meal 2", food: "veg", amount: 100 },
-      { meal: "Meal 3", food: "beef", amount: 120 },
+      { meal: "Meal 3", food: "beef", amount: 160 },
       { meal: "Meal 3", food: "bun", amount: 50 },
       { meal: "Meal 3", food: "potato", amount: 200 },
       { meal: "Meal 3", food: "chocolate", amount: 20 },
       { meal: "Meal 3", food: "veg", amount: 150 },
       { meal: "Meal 3", food: "oil", amount: 10 },
-      { meal: "Meal 4", food: "whey", amount: 15 },
+      { meal: "Meal 4", food: "whey", amount: 45 },
       { meal: "Meal 4", food: "almondMilk", amount: 250 },
       { meal: "Every day", food: "creatine", amount: 5 }
     ]

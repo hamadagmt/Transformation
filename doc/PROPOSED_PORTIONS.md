@@ -2,9 +2,11 @@
 
 A proposal to review. Nothing here is on `index.html` yet.
 
-These amounts replace the default sliders in [original-program.md](original-program.md). They answer the findings in [CONTENT_REVIEW.md](CONTENT_REVIEW.md): the written defaults are about 1,100 kcal on low days and about 1,260 kcal across the week. For someone at 91 kg who trains most days, each day here is about **1,870–2,180 kcal**. Protein stays about **130 g**. Creatine is **5 g every day**.
+These amounts are the working menus for a **41-year-old man, 175 cm, 91 kg**, who lifts four days and does three interval sessions. Creatine is **5 g every day**.
 
-Age, sex, and height are still unknown, so this is a safer band inside the program, not a personal prescription.
+Maintenance for that body, with this training and a day that is not otherwise physical work, is about **2,700 kcal**. The week below averages about **2,130 kcal**, a deficit of roughly 600 kcal a day. That is about **0.5–0.7 kg a week** after the first week of water loss. In about two months the likely landing spot is near **85 kg**. **80 kg** stays the later goal. Reaching 80 kg in two months would be about 1.4 kg a week, which is fast enough to cost muscle.
+
+Protein is about **155–160 g** a day, near 1.7 g per kilogram, so the lifting has enough protein to hold muscle.
 
 ## How to read every amount
 
@@ -35,17 +37,17 @@ The old “scoop”, “piece”, and “square” are the weights in that table
 
 ## Which day
 
-- **Lower day** (~1,870 kcal) — the three interval days, no weights.
-- **Lifting day** (~2,080 kcal) — three of the four weight days.
-- **High day** (~2,180 kcal) — the remaining weight day. One day a week.
+- **Lower day** (~1,990 kcal) — the three interval days, no weights.
+- **Lifting day** (~2,200 kcal) — three of the four weight days.
+- **High day** (~2,350 kcal) — the remaining weight day. One day a week.
 
-A week of three lower days, three lifting days, and one high day averages about **2,000 kcal**.
+A week of three lower days, three lifting days, and one high day averages about **2,130 kcal**.
 
-## Lower day — about 1,870 kcal
+## Lower day — about 1,990 kcal
 
-About 132 g protein, 209 g carbohydrate, 55 g fat.
+About 155 g protein, 212 g carbohydrate, 57 g fat.
 
-**Meal 1.** 2 large eggs (100 g), 30 g whey, 300 ml unsweetened almond milk. About 310 kcal.
+**Meal 1.** 2 large eggs (100 g), 60 g whey (2 scoops), 300 ml unsweetened almond milk. About 430 kcal.
 
 **Meal 2.** 200 g 0% Greek yogurt, 30 g almond butter, 15 g honey, 240 g cooked white rice, 150 g vegetables. About 705 kcal.
 
@@ -53,11 +55,11 @@ About 132 g protein, 209 g carbohydrate, 55 g fat.
 
 **Every day.** 5 g creatine.
 
-## Lifting day — about 2,080 kcal
+## Lifting day — about 2,200 kcal
 
-Same meals as the lower day, with more rice and a banana after training. About 135 g protein, 258 g carbohydrate, 56 g fat.
+Same meals as the lower day, with more rice and a banana after training. About 159 g protein, 261 g carbohydrate, 58 g fat.
 
-**Meal 1.** Same as the lower day. About 310 kcal.
+**Meal 1.** Same as the lower day. About 430 kcal.
 
 **Meal 2.** 200 g 0% Greek yogurt, 30 g almond butter, 15 g honey, 280 g cooked white rice, 150 g vegetables. About 755 kcal.
 
@@ -65,20 +67,20 @@ Same meals as the lower day, with more rice and a banana after training. About 1
 
 **After training.** 1 medium banana (118 g) and 5 g creatine. About 105 kcal.
 
-## High day — about 2,180 kcal
+## High day — about 2,350 kcal
 
-About 131 g protein, 265 g carbohydrate, 69 g fat. The old 1,100 kcal cheat slider is a weighed plate instead. A 1,000–1,200 kcal cheat on top of a full day would push the day past 2,200 kcal, so this plate is about 830 kcal and the rest of the day makes up the difference.
+About 159 g protein, 263 g carbohydrate, 75 g fat. The old 1,100 kcal cheat slider is a weighed plate instead. A 1,000–1,200 kcal cheat on top of a full day would push the day well past this target, so this plate replaces that cheat.
 
 **Meal 1.** 2 large eggs (100 g), 100 g liquid egg whites, 120 g dry oats, 100 g berries, 100 g vegetables. About 750 kcal.
 
 **Meal 2.** 150 g 0% Greek yogurt, 20 g almonds, 10 g honey, 1 medium banana (118 g), 100 g cooked white rice, 100 g vegetables. About 500 kcal.
 
-**Meal 3.** 120 g cooked 90% lean beef, 50 g bun, 200 g cooked potato, 20 g 70% chocolate (2 squares), 150 g vegetables, 10 ml olive oil. About 835 kcal.
+**Meal 3.** 160 g cooked 90% lean beef, 50 g bun, 200 g cooked potato, 20 g 70% chocolate (2 squares), 150 g vegetables, 10 ml olive oil. About 920 kcal.
 
-**Meal 4.** 15 g whey (half scoop), 250 ml unsweetened almond milk, 5 g creatine. About 100 kcal.
+**Meal 4.** 45 g whey, 250 ml unsweetened almond milk, 5 g creatine. About 220 kcal.
 
 ## What changed, and what did not
 
-Calories went up by adding cooked rice, oats, fruit, vegetables, and olive oil. The second full scoop of whey came out, so protein stays near 130 g instead of climbing with the extra food. Vegetables are on every meal that had none. Creatine is 5 g on all seven days.
+The menus were raised from the earlier 1,870–2,180 kcal draft so protein is near 160 g for this body. The extra protein is a second scoop of whey on lower and lifting days, and more beef plus more whey on the high day. Vegetables, the lifting split, and 5 g creatine every day stay.
 
 These totals are estimates from ordinary reference values. Packaged whey, bread, and chocolate can move a day by about 10%.

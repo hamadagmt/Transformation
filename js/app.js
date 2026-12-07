@@ -324,7 +324,7 @@
     var host = document.getElementById("plan");
     host.innerHTML =
       targetTable() +
-      '<div class="rules-box"><strong>Working plan.</strong> These menus are the starting point: about 1,870 kcal on a lower day, 2,080 on a lifting day, and 2,180 on the high day. Protein stays near 130 g. Creatine is 5 g every day. A week of 3 lower, 3 lifting, and 1 high day averages about 2,000 kcal. The weekly check can move calories. It does not rewrite this list.</div>' +
+      '<div class="rules-box"><strong>Fitted plan.</strong> For a 41-year-old man, 175 cm, starting at 91 kg. About 1,990 kcal on a lower day, 2,200 on a lifting day, and 2,350 on the high day. Protein stays near 160 g so the lifting can hold muscle. A full week averages about 2,130 kcal. In about two months that pace points near 85 kg. 80 kg stays the later goal. Creatine is 5 g every day. The weekly check can move calories. It does not rewrite this list.</div>' +
       menuBlock("lower") +
       menuBlock("lifting") +
       menuBlock("high") +
@@ -856,6 +856,7 @@
         "<p><strong>Intervals:</strong> 3 sessions a week, 20 minutes, 30 seconds on and 1 minute off. Log them on Today. They are not tied to a fixed weekday.</p>" +
         "<p><strong>Water:</strong> at least 3 litres a day.</p>" +
         "<p><strong>Creatine:</strong> 5 g every day, including the high day and days without training.</p>" +
+        "<p><strong>Keeping muscle:</strong> when you finish the written sets, add a small amount of weight next time. Leave about one repetition in reserve on the presses, rows, and squats. Rest about 2 minutes on those. The four-day split stays as written. Extra workouts will not make the two-month result safer.</p>" +
       "</div>";
   }
 })();

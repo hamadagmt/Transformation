@@ -23,7 +23,7 @@ Root `README.md` is a short project readme. `plan.md` stays in the root.
 
 ## 3. Adaptive tracking — on the page
 
-`index.html` reads the working plan and the earlier lists, logs each day, and proposes next week's calorie and macro targets from the weekly average weight. The rule is in `doc/ADAPTIVE_PLAN.md`: at least 5 weigh-ins in each of two weeks, protein stays near 130 g, a change is at most 200 kcal, and nothing moves until the user accepts it.
+`index.html` reads the working plan and the earlier lists, logs each day, and proposes next week's calorie and macro targets from the weekly average weight. The rule is in `doc/ADAPTIVE_PLAN.md`: at least 5 weigh-ins in each of two weeks, protein stays near 160 g, a change is at most 200 kcal, and nothing moves until the user accepts it. The menus are fitted to a 41-year-old man, 175 cm, 91 kg. About two months at this pace lands near 85 kg. 80 kg remains the later goal.
 
 The browser keeps a copy of the log. The same log on a phone and a computer needs the Supabase project in `supabase/schema.sql`. The project URL and anon key stay in the browser.
 

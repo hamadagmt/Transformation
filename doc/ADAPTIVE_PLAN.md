@@ -20,7 +20,7 @@ Macros only. The proposal changes calorie, protein, carbohydrate, and fat target
 - The app **proposes** new macro targets for about the next three days. The user accepts them or keeps the current targets. Nothing changes silently.
 - Protein stays the anchor. Calorie changes land on carbohydrate and fat.
 - If the weekly average is falling faster than about 0.5–1% of body weight per week, propose more calories. If the average is flat, up, or falling slower than 0.5%, propose a calorie cut. The numbers in [CONTENT_REVIEW.md](CONTENT_REVIEW.md) are why: the old written portions were near 1,100 kcal on low days, and this feature must not treat that as the floor.
-- Starting macro targets come from [PROPOSED_PORTIONS.md](PROPOSED_PORTIONS.md): about 1,870 / 2,080 / 2,180 kcal, protein 132 / 135 / 131 g. This feature adjusts those targets. It does not invent the first ones from the old sliders.
+- Starting macro targets come from [PROPOSED_PORTIONS.md](PROPOSED_PORTIONS.md): about 1,990 / 2,200 / 2,350 kcal, protein 155 / 159 / 159 g, for a 41-year-old man at 175 cm and 91 kg. This feature adjusts those targets. It does not invent the first ones from the old sliders. Protein grams stay at that anchor.
 
 ## Step size
 

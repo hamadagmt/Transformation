@@ -7,7 +7,7 @@ This is the guide for `index.html`. The page has three jobs. It stays one page, 
 The user can read the portions without editing them by accident.
 
 - [original-program.md](original-program.md) — the program as first written: week shape, the old portion lists, the four lifting days, intervals, water, and creatine.
-- [PROPOSED_PORTIONS.md](PROPOSED_PORTIONS.md) — the corrected menus. These are the starting targets: about 1,870 kcal on an interval day, about 2,080 kcal on a lifting day, about 2,180 kcal on the high day, protein near 130 g, and 5 g creatine every day. Every food uses the defined weight (cooked or raw, scoop grams, piece grams).
+- [PROPOSED_PORTIONS.md](PROPOSED_PORTIONS.md) — the working menus for a 41-year-old man, 175 cm, 91 kg. About 1,990 kcal on a lower day, 2,200 on a lifting day, 2,350 on the high day, protein near 160 g, and 5 g creatine every day. Every food uses the defined weight (cooked or raw, scoop grams, piece grams).
 
 Show both. Label the proposed menus as the working plan and the original lists as the earlier version.
 
