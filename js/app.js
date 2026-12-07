@@ -927,11 +927,44 @@
     event.target.value = "";
   });
 
-  renderToday();
-  renderPlan();
-  renderTraining();
-  setStatus("Saved on this phone");
-  syncNow(false);
+  var FIGURES = {
+    incline: '<circle cx="24" cy="28" r="6" fill="#0f172a" stroke="none"/><path d="M28 32 L58 46 M12 52 L74 68 M34 36 L16 16"/><circle cx="14" cy="14" r="4" fill="#0f766e" stroke="none"/>',
+    dip: '<circle cx="40" cy="18" r="6" fill="#0f172a" stroke="none"/><path d="M40 24 V46 M40 46 L30 84 M40 46 L50 84 M22 28 H34 M46 28 H58 M34 28 L38 42 M46 28 L42 42"/>',
+    lateral: '<circle cx="40" cy="14" r="6" fill="#0f172a" stroke="none"/><path d="M40 20 V48 M40 48 L28 86 M40 48 L52 86 M40 30 H10 M40 30 H70"/><circle cx="10" cy="30" r="4" fill="#0f766e" stroke="none"/><circle cx="70" cy="30" r="4" fill="#0f766e" stroke="none"/>',
+    front: '<circle cx="28" cy="16" r="6" fill="#0f172a" stroke="none"/><path d="M32 22 V52 M32 52 L22 86 M32 52 L44 86 M34 30 L62 22"/><circle cx="64" cy="20" r="4" fill="#0f766e" stroke="none"/>',
+    overhead: '<circle cx="40" cy="22" r="6" fill="#0f172a" stroke="none"/><path d="M40 28 V52 M40 52 L28 86 M40 52 L52 86 M30 18 L24 10 M50 18 L56 10 M24 10 H56"/><circle cx="40" cy="8" r="4" fill="#0f766e" stroke="none"/>',
+    pushdown: '<circle cx="34" cy="14" r="6" fill="#0f172a" stroke="none"/><path d="M38 20 V50 M38 50 L26 86 M38 50 L50 86 M70 8 V40 M48 28 H70 M48 28 L42 46"/><circle cx="42" cy="48" r="3" fill="#0f766e" stroke="none"/>',
+    pushup: '<circle cx="16" cy="28" r="6" fill="#0f172a" stroke="none"/><path d="M22 32 L58 40 M58 40 L74 58 M28 34 L28 48 M44 38 L44 52"/>',
+    crunch: '<circle cx="46" cy="22" r="6" fill="#0f172a" stroke="none"/><path d="M42 28 C30 40 28 58 36 70 M36 70 L28 86 M36 70 L48 84 M18 16 H34"/>',
+    legraise: '<circle cx="18" cy="58" r="6" fill="#0f172a" stroke="none"/><path d="M24 58 H58 M40 52 L40 16 M48 52 L52 18"/>',
+    twist: '<circle cx="46" cy="28" r="6" fill="#0f172a" stroke="none"/><path d="M40 34 L28 52 L22 78 M28 52 L48 74 M34 36 L16 30"/><circle cx="14" cy="30" r="4" fill="#0f766e" stroke="none"/>',
+    pullover: '<circle cx="22" cy="30" r="6" fill="#0f172a" stroke="none"/><path d="M28 34 L60 42 M14 18 L30 32 M12 52 L72 60"/><circle cx="12" cy="16" r="3" fill="#0f766e" stroke="none"/>',
+    barbellrow: '<circle cx="58" cy="28" r="6" fill="#0f172a" stroke="none"/><path d="M20 58 L54 32 M20 58 L16 84 M20 58 L34 84 M36 46 L36 62"/><circle cx="36" cy="64" r="3" fill="#0f766e" stroke="none"/>',
+    dbrow: '<circle cx="58" cy="24" r="6" fill="#0f172a" stroke="none"/><path d="M22 40 H62 M52 30 L36 48 M22 40 L22 70 M36 48 L28 66"/><circle cx="28" cy="68" r="4" fill="#0f766e" stroke="none"/>',
+    cablerow: '<circle cx="26" cy="28" r="6" fill="#0f172a" stroke="none"/><path d="M32 34 L40 58 L34 84 M40 58 L52 82 M36 36 H62 M70 20 V70"/><circle cx="62" cy="36" r="3" fill="#0f766e" stroke="none"/>',
+    pulldown: '<circle cx="40" cy="34" r="6" fill="#0f172a" stroke="none"/><path d="M40 40 V62 M40 62 L30 88 M40 62 L50 88 M18 16 H62 M22 16 L32 32 M58 16 L48 32"/>',
+    upright: '<circle cx="40" cy="16" r="6" fill="#0f172a" stroke="none"/><path d="M40 22 V50 M40 50 L28 86 M40 50 L52 86 M24 34 H56 M28 22 L24 34 M52 22 L56 34"/><circle cx="24" cy="36" r="3" fill="#0f766e" stroke="none"/><circle cx="56" cy="36" r="3" fill="#0f766e" stroke="none"/>',
+    curl: '<circle cx="26" cy="30" r="6" fill="#0f172a" stroke="none"/><path d="M32 34 L56 48 M36 40 L28 58 M12 56 L70 68"/><circle cx="28" cy="60" r="4" fill="#0f766e" stroke="none"/>',
+    hammer: '<circle cx="40" cy="14" r="6" fill="#0f172a" stroke="none"/><path d="M40 20 V50 M40 50 L28 86 M40 50 L52 86 M34 28 L26 46"/><circle cx="26" cy="48" r="4" fill="#0f766e" stroke="none"/>',
+    roller: '<circle cx="62" cy="36" r="6" fill="#0f172a" stroke="none"/><path d="M56 40 L24 52 M24 52 L18 72 M48 46 L44 64"/><circle cx="16" cy="54" r="5" fill="none"/>',
+    plank: '<circle cx="18" cy="40" r="6" fill="#0f172a" stroke="none"/><path d="M24 42 L68 46 M68 46 L78 62 M30 44 L30 56"/>',
+    climber: '<circle cx="16" cy="30" r="6" fill="#0f172a" stroke="none"/><path d="M22 34 L62 42 M62 42 L76 60 M30 36 L30 52 M44 38 L40 58"/>',
+    goblet: '<circle cx="40" cy="22" r="6" fill="#0f172a" stroke="none"/><path d="M40 28 L40 46 L26 78 M40 46 L58 70 M32 30 H48"/><circle cx="40" cy="30" r="5" fill="#0f766e" stroke="none"/>',
+    rdl: '<circle cx="56" cy="24" r="6" fill="#0f172a" stroke="none"/><path d="M24 62 L50 30 M24 62 L18 86 M24 62 L38 84 M34 48 L30 70"/><circle cx="30" cy="72" r="4" fill="#0f766e" stroke="none"/>',
+    lunge: '<circle cx="48" cy="14" r="6" fill="#0f172a" stroke="none"/><path d="M48 20 V46 M48 46 L62 78 M48 46 L30 80 M30 80 L22 86"/>',
+    stepup: '<circle cx="42" cy="12" r="6" fill="#0f172a" stroke="none"/><path d="M42 18 V42 M42 42 L34 62 L34 48 M42 42 L56 78 M18 48 H52 V86"/>',
+    pullup: '<circle cx="40" cy="28" r="6" fill="#0f172a" stroke="none"/><path d="M16 12 H64 M24 12 L34 26 M56 12 L46 26 M40 34 V58 M40 58 L30 86 M40 58 L50 86"/>',
+    swing: '<circle cx="48" cy="22" r="6" fill="#0f172a" stroke="none"/><path d="M28 58 L46 28 M28 58 L20 86 M28 58 L42 84 M36 44 L22 28"/><circle cx="20" cy="26" r="5" fill="#0f766e" stroke="none"/>',
+    thruster: '<circle cx="40" cy="16" r="6" fill="#0f172a" stroke="none"/><path d="M40 22 V44 L28 74 M40 44 L54 66 M34 26 L22 8"/><circle cx="20" cy="8" r="4" fill="#0f766e" stroke="none"/>',
+    burpee: '<circle cx="18" cy="34" r="6" fill="#0f172a" stroke="none"/><path d="M24 38 L58 44 M58 44 L72 62 M32 40 L32 54 M46 42 L50 64"/>',
+    slam: '<circle cx="40" cy="20" r="6" fill="#0f172a" stroke="none"/><path d="M40 26 V52 M40 52 L28 86 M40 52 L52 86 M28 16 L18 8"/><circle cx="16" cy="8" r="5" fill="#0f766e" stroke="none"/>',
+    oblique: '<circle cx="40" cy="16" r="6" fill="#0f172a" stroke="none"/><path d="M40 22 V50 M40 50 L28 86 M40 50 L52 86 M24 34 H56"/><circle cx="58" cy="34" r="5" fill="#0f766e" stroke="none"/>'
+  };
+
+  function figure(id) {
+    return '<svg class="pose" viewBox="0 0 80 96" aria-hidden="true"><g fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+      (FIGURES[id] || "") + "</g></svg>";
+  }
 
   function renderTraining() {
     var host = document.getElementById("training");
@@ -941,9 +974,16 @@
       ["legs", "Day 3: Legs"],
       ["functional", "Day 4: Functional full body"]
     ].map(function (item) {
-      return '<div class="card"><h3>' + item[1] + "</h3><ul>" +
-        Plan.TRAINING[item[0]].map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("") +
-        "</ul></div>";
+      var moves = Plan.TRAINING[item[0]].map(function (move) {
+        return '<div class="lift">' + figure(move.fig) +
+          "<div><h4>" + esc(move.name) + "</h4>" +
+          '<p class="dose">' + esc(move.dose) + "</p>" +
+          "<p>" + esc(move.how) + "</p></div></div>" +
+          (move.then ? '<p class="then">No rest. Do the next move.</p>' : "");
+      }).join("");
+      return '<div class="card"><h3>' + item[1] + "</h3>" +
+        '<p class="muted">The picture is the position. The line under the name is the move. A superset means you do the next move before you rest.</p>' +
+        moves + "</div>";
     }).join("");
     host.innerHTML = blocks +
       '<div class="card"><h3>Intervals, water, creatine</h3>' +
@@ -953,4 +993,10 @@
         "<p><strong>Keeping muscle:</strong> when you finish the written sets, add a small amount of weight next time. Leave about one repetition in reserve on the presses, rows, squats, and dips. Rest about 2 minutes on those. The four-day split stays as written. Extra workouts will not make the two-month result safer.</p>" +
       "</div>";
   }
+
+  renderToday();
+  renderPlan();
+  renderTraining();
+  setStatus("Saved on this phone");
+  syncNow(false);
 })();

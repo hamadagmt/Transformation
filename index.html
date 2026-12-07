@@ -197,6 +197,13 @@
         table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
         th { color: var(--text-light); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .lift { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--border); }
+        .lift:first-of-type { border-top: none; padding-top: 0; }
+        .pose { width: 72px; height: 88px; background: #f8fafc; border-radius: 14px; display: block; }
+        .lift h4 { margin: 0; font-size: 1rem; }
+        .dose { margin: 2px 0 0; color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+        .lift p:last-child { margin: 6px 0 0; }
+        .then { margin: 0 0 4px; color: var(--accent); font-size: 0.82rem; font-weight: 700; }
         details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
         code { font-size: 0.85rem; background: #f1f5f9; padding: 1px 5px; border-radius: 6px; }
         .setup { padding-left: 18px; }
